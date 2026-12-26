@@ -74,6 +74,15 @@ if [ ! -d "/lib/modules/$(uname -r)/build" ]; then
 fi
 echo ""
 
+# スナップショット作成 (Incus は snapshot create、LXD は snapshot)
+snapshot_container() {
+    if command -v incus >/dev/null 2>&1; then
+        lxc snapshot create "$1" "$2"
+    else
+        lxc snapshot "$1" "$2"
+    fi
+}
+
 # ============================================================
 # 1. チューナードライバのインストール (ソース + DKMS)
 # ============================================================
@@ -281,7 +290,7 @@ if ask_yn "スナップショット 'TailscaleOK' を作成しますか？"; the
     echo "=== コンテナを停止中 ==="
     lxc stop "${CONTAINER}"
     echo "=== スナップショット 'TailscaleOK' を作成中 ==="
-    lxc snapshot "${CONTAINER}" TailscaleOK
+    snapshot_container "${CONTAINER}" TailscaleOK
     echo "  スナップショット 'TailscaleOK' を作成しました"
     echo "=== コンテナを起動中 ==="
     lxc start "${CONTAINER}"
@@ -366,7 +375,7 @@ if ask_yn "スナップショット 'TunerOK' を作成しますか？"; then
     echo "=== コンテナを停止中 ==="
     lxc stop "${CONTAINER}"
     echo "=== スナップショット 'TunerOK' を作成中 ==="
-    lxc snapshot "${CONTAINER}" TunerOK
+    snapshot_container "${CONTAINER}" TunerOK
     echo "  スナップショット 'TunerOK' を作成しました"
     echo "=== コンテナを起動中 ==="
     lxc start "${CONTAINER}"
