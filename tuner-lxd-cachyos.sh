@@ -201,7 +201,12 @@ echo "=== コンテナ '${CONTAINER}' を作成 ==="
 if lxc info "$CONTAINER" &>/dev/null; then
     echo "  コンテナは既に存在します"
 else
-    lxc launch ubuntu:26.04 "$CONTAINER"
+    # Incus には ubuntu: リモートが無いため images: リモートを使う
+    if command -v incus >/dev/null 2>&1; then
+        lxc launch images:ubuntu/26.04 "$CONTAINER"
+    else
+        lxc launch ubuntu:26.04 "$CONTAINER"
+    fi
 fi
 
 echo ""
