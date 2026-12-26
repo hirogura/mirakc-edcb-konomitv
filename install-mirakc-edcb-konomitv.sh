@@ -895,7 +895,7 @@ fi
 # BonDriver_LinuxMirakc
 cd "$DTV_DIR"
 if [ ! -d "BonDriver_LinuxMirakc" ]; then
-    git clone https://github.com/matching/BonDriver_LinuxMirakc.git --recurse-submodules || {
+    GIT_TERMINAL_PROMPT=0 git clone https://github.com/matching/BonDriver_LinuxMirakc.git --recurse-submodules || {
         echo "WARNING: BonDriver_LinuxMirakc のクローンに失敗しました"
     }
 fi
