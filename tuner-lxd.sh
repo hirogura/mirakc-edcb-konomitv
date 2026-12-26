@@ -102,6 +102,13 @@ if ask_yn "チューナードライバ (px4_drv) をインストールします�
         chmod 644 "${DRIVER_DEB}"
     fi
 
+    # DKMS ビルドにはカーネルヘッダーが必要 (Debian では最初から入っていないことが多い)
+    if [ ! -d "/lib/modules/$(uname -r)/build" ]; then
+        echo "  カーネルヘッダーをインストールします..."
+        sudo apt-get update -qq
+        sudo apt-get install -y "linux-headers-$(uname -r)"
+    fi
+
     # DRIVER_DEB は常にフルパスなので ./ を付けずにそのまま渡す
     sudo apt install -y "${DRIVER_DEB}"
     sudo modprobe -r px4_drv 2>/dev/null || true
