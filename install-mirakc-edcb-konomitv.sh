@@ -117,7 +117,7 @@ if [ "$RESCAN_ONLY" = false ] && [ -n "$BACKUP_BASE" ]; then
     [ -f "$BACKUP_BASE/mirakc-arib/mirakc-arib" ] && echo "  [mirakc-arib] mirakc-arib バイナリ"
     [ -f "$BACKUP_BASE/scanned/mirakc/config.yml" ] && echo "  [scanned]     チャンネルスキャン結果"
     [ -d "$BACKUP_BASE/mirakc-epg" ] && [ -n "$(ls -A "$BACKUP_BASE/mirakc-epg" 2>/dev/null)" ] && echo "  [mirakc-epg]  mirakc EPG/サービスキャッシュ"
-    EPG_COUNT=$(ls "$BACKUP_BASE/epg/" 2>/dev/null | wc -l || echo 0)
+    EPG_COUNT=$(ls "$BACKUP_BASE/epg/" 2>/dev/null | wc -l || true)
     [ "$EPG_COUNT" -gt 0 ] && echo "  [epg]         EDCB EPG データ ($EPG_COUNT ファイル)"
     echo ""
 
@@ -990,8 +990,8 @@ fi
 sudo chown -R "$REAL_USER:$REAL_USER" "$RECORD_DST" 2>/dev/null || true
 
 # チューナー数の自動検出
-ISDB_DEV_COUNT=$(ls /dev/isdb2056video* 2>/dev/null | wc -l || echo 0)
-PX4_DEV_COUNT=$(ls /dev/px4video* 2>/dev/null | wc -l || echo 0)
+ISDB_DEV_COUNT=$(ls /dev/isdb2056video* 2>/dev/null | wc -l || true)
+PX4_DEV_COUNT=$(ls /dev/px4video* 2>/dev/null | wc -l || true)
 if [ "$ISDB_DEV_COUNT" -gt 0 ]; then
     TUNER_COUNT="$ISDB_DEV_COUNT"
 elif [ "$PX4_DEV_COUNT" -gt 0 ]; then
@@ -1057,7 +1057,7 @@ if [ "$USE_BACKUP_EPG" = true ] && [ -n "$BACKUP_BASE" ] && [ -d "$BACKUP_BASE/e
     EPG_DST="/var/local/edcb/Setting/EpgData"
     mkdir -p "$EPG_DST"
     cp -a "$BACKUP_BASE/epg"/* "$EPG_DST/"
-    EPG_RESTORED=$(ls "$EPG_DST" 2>/dev/null | wc -l || echo 0)
+    EPG_RESTORED=$(ls "$EPG_DST" 2>/dev/null | wc -l || true)
     echo "  -> EPG データを復元しました ($EPG_RESTORED ファイル)"
 else
     echo ""
