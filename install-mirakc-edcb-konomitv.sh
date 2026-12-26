@@ -795,7 +795,7 @@ if [ "$MIRAKC_READY" = true ] && [ "$USE_BACKUP_MIRAKC_EPG" = false ]; then
 
     SCAN_OK=false
     for i in $(seq 1 90); do
-        API_SVC_COUNT=$(curl -s http://127.0.0.1:40772/api/services 2>/dev/null | grep -o '"id"' | wc -l || echo 0)
+        API_SVC_COUNT=$(curl -s http://127.0.0.1:40772/api/services 2>/dev/null | grep -o '"id"' | wc -l || true)
         if [ "$API_SVC_COUNT" -gt 0 ]; then
             echo "サービススキャン完了: ${API_SVC_COUNT} 件のサービスを検出"
             SCAN_OK=true
@@ -829,7 +829,7 @@ if [ "$MIRAKC_READY" = true ] && [ "$USE_BACKUP_MIRAKC_EPG" = false ]; then
 
     # スキャンで取得した services が再起動後も保持されているか確認
     if [ "$MIRAKC_READY" = true ]; then
-        API_SVC_COUNT=$(curl -s http://127.0.0.1:40772/api/services 2>/dev/null | grep -o '"id"' | wc -l || echo 0)
+        API_SVC_COUNT=$(curl -s http://127.0.0.1:40772/api/services 2>/dev/null | grep -o '"id"' | wc -l || true)
         echo "mirakc API 上のサービス件数 (scan-services 無効化後): ${API_SVC_COUNT}"
         if [ "$API_SVC_COUNT" -eq 0 ] && [ "$SCAN_OK" = true ]; then
             echo "WARNING: スキャン直後は services を検出していましたが、再起動後に0件になりました。"
@@ -838,7 +838,7 @@ if [ "$MIRAKC_READY" = true ] && [ "$USE_BACKUP_MIRAKC_EPG" = false ]; then
         fi
     fi
 elif [ "$MIRAKC_READY" = true ] && [ "$USE_BACKUP_MIRAKC_EPG" = true ]; then
-    API_SVC_COUNT=$(curl -s http://127.0.0.1:40772/api/services 2>/dev/null | grep -o '"id"' | wc -l || echo 0)
+    API_SVC_COUNT=$(curl -s http://127.0.0.1:40772/api/services 2>/dev/null | grep -o '"id"' | wc -l || true)
     echo "mirakc API 上のサービス件数 (バックアップから復元、初回スキャン省略): ${API_SVC_COUNT}"
     if [ "$API_SVC_COUNT" -eq 0 ]; then
         echo "WARNING: バックアップを復元しましたがサービスが0件です。"
