@@ -635,7 +635,7 @@ fi
 #  0件の場合は既に exit している)
 sudo cp "$DTV_DIR/scanned/mirakc/config.yml" "$MIRAKC_ETC/config.yml"
 
-# scan-services / sync-clocks / update-schedules を無効化する。
+# scan-services のみ無効化する (sync-clocks / update-schedules は EPG 取得に必要)。
 # 旧版は既存の "disabled: false" 行を残したまま下に "disabled: true" を
 # 追記してしまい、YAML 内に重複キーが残る不具合があったため、
 # Python で安全にパースして上書きする。
@@ -648,7 +648,7 @@ with open(path, "r", encoding="utf-8") as f:
 
 # jobs: セクションが既に存在する場合は disabled の値を true に統一する
 if re.search(r'^jobs:\s*$', content, re.MULTILINE):
-    for job in ("scan-services", "sync-clocks", "update-schedules"):
+    for job in ("scan-services",):
         # "  job-name:\n    disabled: false" -> "  job-name:\n    disabled: true"
         pattern = re.compile(
             r'(^\s*' + re.escape(job) + r':\s*\n(?:\s+\S.*\n)*?\s*disabled:\s*)(true|false)',
@@ -667,8 +667,8 @@ else:
     content += (
         "\njobs:\n"
         "  scan-services:\n    disabled: true\n"
-        "  sync-clocks:\n    disabled: true\n"
-        "  update-schedules:\n    disabled: true\n"
+        "  sync-clocks:\n    disabled: false\n"
+        "  update-schedules:\n    disabled: false\n"
     )
 
 with open(path, "w", encoding="utf-8") as f:
@@ -895,7 +895,7 @@ fi
 # BonDriver_LinuxMirakc
 cd "$DTV_DIR"
 if [ ! -d "BonDriver_LinuxMirakc" ]; then
-    GIT_TERMINAL_PROMPT=0 git clone https://github.com/matching/BonDriver_LinuxMirakc.git --recurse-submodules || {
+    GIT_TERMINAL_PROMPT=0 git clone https://github.com/t2sk/BonDriver_LinuxMirakc.git --recurse-submodules || {
         echo "WARNING: BonDriver_LinuxMirakc のクローンに失敗しました"
     }
 fi
